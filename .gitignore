@@ -1,0 +1,53 @@
+# =========================
+# Python / FastAPI
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Ambientes Virtuais (Caso alguém rode localmente sem Docker)
+venv/
+env/
+.venv/
+env.bak/
+venv.bak/
+
+# =========================
+# Variáveis de Ambiente / Segurança
+# =========================
+.env
+.env.*
+*.pem
+secrets.json
+
+# =========================
+# Banco de Dados
+# =========================
+# Ignora bancos SQLite caso sejam criados futuramente para testes
+*.sqlite3
+*.db
+# Ignora pastas de mapeamento de volume do Docker (se existirem na raiz)
+postgres_data/
+pgdata/
+
+# =========================
+# Editores de Código / IDEs
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+.project
+.settings/
+
+# =========================
+# Sistema Operacional
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

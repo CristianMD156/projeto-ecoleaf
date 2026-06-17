@@ -31,13 +31,10 @@ services:
 volumes:
   postgres_data:
 
-# --- O TRUQUE ESTÁ AQUI ---
 networks:
   ecoleaf_net:
     driver: bridge
     ipam:
       config:
-        # Forçamos o Docker a usar uma faixa de IPs alternativa (10.5.x.x)
-        # que dificilmente vai conflitar com as redes padrão ou VPNs
         - subnet: 10.5.0.0/16
           gateway: 10.5.0.1
