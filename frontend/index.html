@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoLeaf | Botânica Online</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top">
+      <div class="container">
+        <a
+          class="navbar-brand fw-bold"
+          href="#"
+          onclick="showSection('vitrine-section')"
+          >🌿 EcoLeaf</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                href="#"
+                onclick="showSection('vitrine-section')"
+                >Início</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#"
+                onclick="showSection('admin-section')"
+                >Painel Admin</a
+              >
+            </li>
+            <li class="nav-item">
+              <button
+                class="btn btn-success ms-lg-3 position-relative border-light shadow-sm"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#carrinhoOffcanvas"
+              >
+                🛒 Meu Carrinho
+                <span
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  id="cart-badge"
+                  >0</span
+                >
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header
+      class="hero-parallax d-flex align-items-center justify-content-center text-center"
+    >
+      <div class="container text-white hero-content">
+        <h1 class="display-3 fw-bold">EcoLeaf</h1>
+        <p class="lead fs-4">
+          Traga a vida, o frescor e a harmonia da botânica para o seu lar
+        </p>
+      </div>
+    </header>
+
+    <main class="container my-5 flex-grow-1">
+      <section id="vitrine-section">
+        <div class="row text-center mb-5 pb-4 border-bottom">
+          <div class="col-md-4 mb-4 mb-md-0">
+            <span class="feature-icon">🌱</span>
+            <h5 class="fw-bold text-success">Qualidade Orgânica</h5>
+            <p class="text-muted px-3">
+              Nossas plantas são cultivadas com adubos 100% orgânicos, livres de
+              agrotóxicos.
+            </p>
+          </div>
+          <div class="col-md-4 mb-4 mb-md-0">
+            <span class="feature-icon">📦</span>
+            <h5 class="fw-bold text-success">Entrega Segura</h5>
+            <p class="text-muted px-3">
+              Embalagens especiais que garantem que sua planta chegue intacta e
+              saudável.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <span class="feature-icon">💚</span>
+            <h5 class="fw-bold text-success">Suporte Botânico</h5>
+            <p class="text-muted px-3">
+              Dúvidas sobre rega ou luz? Nossa equipe está pronta para te ajudar
+              a cuidar.
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold text-success">Nosso Catálogo</h2>
+          <span class="badge bg-secondary p-2 fs-6" id="counter"
+            >0 produtos</span
+          >
+        </div>
+
+        <div class="mb-4 bg-white p-3 rounded shadow-sm d-flex gap-2 flex-wrap">
+          <button
+            class="btn btn-outline-success btn-sm px-3 rounded-pill active"
+            id="btn-cat-todos"
+            onclick="filtrarProdutos('todos', this)"
+          >
+            Todos
+          </button>
+          <button
+            class="btn btn-outline-success btn-sm px-3 rounded-pill"
+            onclick="filtrarProdutos(1, this)"
+          >
+            Interior
+          </button>
+          <button
+            class="btn btn-outline-success btn-sm px-3 rounded-pill"
+            onclick="filtrarProdutos(2, this)"
+          >
+            Exterior
+          </button>
+          <button
+            class="btn btn-outline-success btn-sm px-3 rounded-pill"
+            onclick="filtrarProdutos(3, this)"
+          >
+            Presentes
+          </button>
+        </div>
+
+        <div id="vitrine" class="row g-4 mb-5 pb-5"></div>
+
+        <div
+          class="row align-items-center mb-5 bg-white p-4 p-md-5 rounded-4 shadow-sm border-start border-success border-5"
+        >
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <img
+              src="https://static.vecteezy.com/ti/vetor-gratis/p1/18815321-textura-de-folhas-verdes-padrao-de-fundo-verde-vector-vetor.jpg"
+              alt="Sobre a EcoLeaf"
+              class="img-fluid rounded-4 shadow"
+            />
+          </div>
+          <div class="col-lg-6 px-lg-5">
+            <h6 class="text-success fw-bold text-uppercase tracking-wide mb-2">
+              Nossa História
+            </h6>
+            <h2 class="fw-bold mb-4">
+              Mais do que uma loja, um estilo de vida.
+            </h2>
+            <p class="text-muted fs-5 mb-4">
+              A EcoLeaf nasceu da paixão pela jardinagem urbana. Acreditamos que
+              a natureza transforma qualquer ambiente, reduzindo o estresse e
+              trazendo beleza para o seu dia a dia.
+            </p>
+            <p class="text-muted mb-4">
+              Nossa curadoria seleciona as melhores espécies, adaptadas para
+              diversos tipos de clima e rotina, garantindo que você encontre a
+              planta perfeita, seja você um iniciante ou um jardineiro
+              experiente.
+            </p>
+            <button
+              class="btn btn-outline-success rounded-pill px-4"
+              onclick="window.scrollTo({ top: 500, behavior: 'smooth' })"
+            >
+              Ver Coleção
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-section" class="d-none">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+              <div class="card-body p-4">
+                <h4
+                  class="card-title mb-4 fw-bold text-success"
+                  id="form-title"
+                >
+                  Cadastrar Planta
+                </h4>
+                <form id="produto-form">
+                  <input type="hidden" id="produto-id" />
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Nome da Planta</label>
+                    <input
+                      type="text"
+                      id="nome"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Preço (R$)</label>
+                    <input
+                      type="number"
+                      id="preco"
+                      class="form-control"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">URL da Imagem</label>
+                    <input
+                      type="text"
+                      id="imagem"
+                      class="form-control"
+                      placeholder="https://..."
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn btn-success w-100 py-2 fw-bold"
+                    id="btn-submit"
+                  >
+                    Salvar Produto
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary w-100 py-2 mt-2 d-none fw-bold"
+                    id="btn-cancelar"
+                    onclick="cancelarEdicao()"
+                  >
+                    Cancelar Edição
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-8">
+            <div class="card shadow border-0">
+              <div class="card-body p-4">
+                <h4 class="card-title mb-4 fw-bold text-success">
+                  Inventário do Sistema
+                </h4>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                      <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Preço</th>
+                        <th>Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabela-admin"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="newsletter-section py-5 mt-auto">
+      <div class="container text-center">
+        <h3 class="fw-bold mb-3">Junte-se à comunidade EcoLeaf</h3>
+        <p class="mb-4">
+          Receba dicas de cultivo, novidades e ofertas exclusivas direto no seu
+          e-mail.
+        </p>
+        <form
+          class="d-flex justify-content-center max-w-500 mx-auto"
+          onsubmit="
+            event.preventDefault();
+            alert('Obrigado por se inscrever!');
+          "
+        >
+          <div class="input-group" style="max-width: 500px">
+            <input
+              type="email"
+              class="form-control form-control-lg border-0"
+              placeholder="Seu melhor e-mail"
+              required
+            />
+            <button class="btn btn-dark px-4 fw-bold" type="submit">
+              Assinar
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer
+      class="bg-dark text-white pt-5 pb-4 border-top border-success border-5"
+    >
+      <div class="container text-center text-md-start">
+        <div class="row">
+          <div class="col-md-4 col-lg-4 col-xl-4 mx-auto mt-3">
+            <h5 class="text-uppercase mb-4 fw-bold text-success">🌿 EcoLeaf</h5>
+            <p>
+              Sua curadoria digital de plantas ornamentais. Transforme seu
+              ambiente com a força e a beleza da natureza.
+            </p>
+          </div>
+          <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+            <h5 class="text-uppercase mb-4 fw-bold text-success">Navegação</h5>
+            <p>
+              <a
+                href="#"
+                class="text-white text-decoration-none"
+                onclick="
+                  showSection('vitrine-section');
+                  window.scrollTo(0, 0);
+                "
+                >Página Inicial</a
+              >
+            </p>
+            <p>
+              <a
+                href="#"
+                class="text-white text-decoration-none"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#carrinhoOffcanvas"
+                >Carrinho de Compras</a
+              >
+            </p>
+            <p>
+              <a
+                href="#"
+                class="text-white text-decoration-none"
+                onclick="showSection('admin-section')"
+                >Acesso Restrito</a
+              >
+            </p>
+          </div>
+          <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+            <h5 class="text-uppercase mb-4 fw-bold text-success">Contato</h5>
+            <p>📍 Caxias do Sul, RS</p>
+            <p>✉️ contato@ecoleaf.com.br</p>
+            <p>📞 (54) 99999-9999</p>
+          </div>
+        </div>
+        <hr class="mb-4" />
+        <div class="text-center">
+          <p>
+            Copyright © 2026 Todos os direitos reservados. Desenvolvido pelo
+            <strong class="text-success">Grupo 8 - PI V-B</strong>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      class="offcanvas offcanvas-end shadow"
+      tabindex="-1"
+      id="carrinhoOffcanvas"
+    >
+      <div class="offcanvas-header bg-success text-white">
+        <h5 class="offcanvas-title fw-bold">🛒 Seu Carrinho</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <div
+          id="itens-carrinho"
+          class="overflow-auto pe-1 mb-3"
+          style="max-height: 65vh"
+        ></div>
+        <div class="border-top pt-3 bg-white mt-auto">
+          <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+            <span>Total:</span>
+            <span class="text-success" id="total-carrinho">R$ 0.00</span>
+          </div>
+          <button
+            class="btn btn-success w-100 py-3 fs-5 fw-bold shadow-sm"
+            onclick="finalizarReserva()"
+          >
+            Finalizar Reserva 🌿
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="detalhesModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+          <div class="row g-0">
+            <div class="col-md-6 d-none d-md-block" style="min-height: 400px">
+              <img
+                src=""
+                id="modal-img"
+                class="img-fluid h-100 w-100 object-fit-cover"
+                alt="Planta"
+              />
+            </div>
+            <div
+              class="col-md-6 p-4 p-lg-5 d-flex flex-column justify-content-center position-relative"
+            >
+              <button
+                type="button"
+                class="btn-close position-absolute top-0 end-0 m-3"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+              <span
+                class="badge bg-light text-success border border-success mb-2 align-self-start"
+                >EcoLeaf Premium</span
+              >
+              <h2 id="modal-nome" class="fw-bold mb-3 text-dark">Nome</h2>
+              <p id="modal-descricao" class="text-muted mb-4 fs-6">
+                Descrição detalhada do produto.
+              </p>
+              <h3 id="modal-preco" class="text-success fw-bold mb-4 display-6">
+                R$ 0.00
+              </h3>
+              <button
+                id="modal-btn-comprar"
+                class="btn btn-success btn-lg fw-bold rounded-pill w-100 shadow-sm"
+              >
+                🛒 Adicionar ao Carrinho
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

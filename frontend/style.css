@@ -1,0 +1,93 @@
+:root {
+    --leaf-green: #2d5a27;
+    --deep-green: #1e3d1a;
+    --light-bg: #f8f9f8;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--light-bg);
+}
+
+.navbar {
+    background-color: var(--leaf-green);
+}
+
+/* --- PARALLAX AUMENTADO --- */
+.hero-parallax {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), 
+                      url('https://img.magnific.com/fotos-gratis/fundo-de-folhas-verdes-tropicais_53876-88891.jpg?semt=ais_hybrid&w=740&q=80');
+    min-height: 60vh; /* Ocupa 60% da altura da tela */
+    background-attachment: fixed; 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.6);
+    letter-spacing: 1px;
+}
+
+/* --- CARDS DA VITRINE --- */
+.card-produto {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.img-container {
+    height: 260px;
+    overflow: hidden;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card-produto:hover .img-container img {
+    transform: scale(1.08);
+}
+
+/* --- NOVAS SEÇÕES --- */
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.newsletter-section {
+    background-color: var(--leaf-green);
+    color: white;
+}
+
+/* --- CARRINHO --- */
+.item-carrinho-row {
+    display: flex;
+    align-items: center;
+}
+
+.item-carrinho-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.qtd-control {
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    padding: 2px 6px;
+}
+
+html, body {
+    height: 100%;
+}
